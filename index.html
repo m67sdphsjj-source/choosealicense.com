@@ -1,64 +1,414 @@
----
-layout: default
-class: home
-hide_breadcrumbs: true
-title: Choose an open source license
-title_key: page_title_home
-permalink: /
----
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f7f8fc">
+    <title>Maya Chen — Developer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f7f8fc;
+        --surface: #fff;
+        --ink: #20243a;
+        --muted: #596078;
+        --line: #e4e6f0;
+        --accent: #5158d8;
+        --accent-soft: #eceeff;
+        --shadow: 0 16px 36px rgb(34 40 95 / 9%);
+      }
 
-{% include tmd.html key="home_intro" %}
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
+          --page: #151722;
+          --surface: #1d2030;
+          --ink: #f3f4ff;
+          --muted: #b6bad0;
+          --line: #32364b;
+          --accent: #a8adff;
+          --accent-soft: #2a2d4d;
+          --shadow: 0 18px 38px rgb(0 0 0 / 24%);
+        }
+      }
 
-<h2>
-  <span>{</span>
-  {% include t.html key="home_situations_question" %}
-  <span>}</span>
-</h2>
-<ul class="triptych situations clearfix">
-  <li class="existing">
-    <a href="community/">
-      <span class="triptych-sprite community"></span>
-      <h3>{% include t.html key="home_community_title" %}</h3>
-    </a>
-    {% include tmd.html key="home_community_content" %}
-  </li>
-  <li class="whatever">
-    <a href="licenses/mit/">
-      <span class="triptych-sprite three-arrows"></span>
-      <h3>{% include t.html key="home_permissive_title" %}</h3>
-    </a>
-    {% include tmd.html key="home_permissive_content" %}
-    <p>
-      {% include using-sentence.html license-id="mit" %}
-    </p>
-  </li>
-  <li class="copyleft">
-    <a href="licenses/gpl-3.0/">
-      <span class="triptych-sprite circular"></span>
-      <h3>{% include t.html key="home_copyleft_title" %}</h3>
-    </a>
-    {% include tmd.html key="home_copyleft_content" %}
-    <p>
-      {% include using-sentence.html license-id="gpl-3.0" %}
-    </p>
-  </li>
-</ul>
-<h2>
-  <span>{</span>
-  {% include t.html key="home_more_question" %}
-  <span>}</span>
-</h2>
-<ul class="triptych see-more clearfix">
-  <li>
-    <h3>{% include t.html key="home_nonsoftware_title" %}</h3>
-    {% include tmd.html key="home_nonsoftware_content" %}
-  </li>
-  <li>
-    <h3>{% include t.html key="home_morechoices_title" %}</h3>
-    {% include tmd.html key="home_morechoices_content" %}
-  </li>
-  <li>
-    <h3>{% include t.html key="home_nolicense_title" %}</h3>
-    {% include tmd.html key="home_nolicense_content" %}
-  </li>
-</ul>
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --page: #151722;
+        --surface: #1d2030;
+        --ink: #f3f4ff;
+        --muted: #b6bad0;
+        --line: #32364b;
+        --accent: #a8adff;
+        --accent-soft: #2a2d4d;
+        --shadow: 0 18px 38px rgb(0 0 0 / 24%);
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --page: #f7f8fc;
+        --surface: #fff;
+        --ink: #20243a;
+        --muted: #596078;
+        --line: #e4e6f0;
+        --accent: #5158d8;
+        --accent-soft: #eceeff;
+        --shadow: 0 16px 36px rgb(34 40 95 / 9%);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background: var(--page);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        transition: background-color 220ms ease, color 220ms ease;
+      }
+
+      a { color: inherit; }
+
+      .shell {
+        width: min(100% - 48px, 920px);
+        margin-inline: auto;
+      }
+
+      .topbar {
+        display: flex;
+        min-height: 88px;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .identity {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 15px;
+        font-weight: 720;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .identity-mark {
+        display: grid;
+        width: 31px;
+        height: 31px;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 27px;
+      }
+
+      .nav-link {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 560;
+        text-decoration: none;
+        transition: color 160ms ease;
+      }
+
+      .nav-link:hover { color: var(--accent); }
+
+      .theme-toggle {
+        display: inline-grid;
+        width: 39px;
+        height: 39px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        transition: border-color 160ms ease, transform 160ms ease;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .theme-toggle:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .theme-toggle svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 146px;
+        align-items: center;
+        gap: 46px;
+        padding: 88px 0 74px;
+      }
+
+      h1 {
+        max-width: 680px;
+        margin: 0;
+        font-size: clamp(2.5rem, 6vw, 4.25rem);
+        font-weight: 760;
+        letter-spacing: -0.055em;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+
+      h1 span { color: var(--accent); }
+
+      .hero-copy {
+        max-width: 570px;
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .avatar {
+        display: grid;
+        width: 140px;
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+        border-radius: 42px;
+        background:
+          radial-gradient(circle at 75% 22%, color-mix(in srgb, var(--accent) 23%, transparent) 0 12%, transparent 13%),
+          var(--accent-soft);
+        box-shadow: var(--shadow);
+        font-size: 66px;
+        transform: rotate(3deg);
+      }
+
+      .projects-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 19px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.035em;
+      }
+
+      .project-count {
+        color: var(--muted);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding-bottom: 76px;
+      }
+
+      .project {
+        min-height: 191px;
+        padding: 24px 25px 22px;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        background: var(--surface);
+        transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background-color 220ms ease;
+      }
+
+      .project:hover {
+        border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+        box-shadow: var(--shadow);
+        transform: translateY(-5px);
+      }
+
+      .project-icon {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        margin-bottom: 17px;
+        border-radius: 13px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .project-icon svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .project h3 {
+        margin: 0 0 5px;
+        font-size: 17px;
+        font-weight: 680;
+        letter-spacing: -0.025em;
+      }
+
+      .project p {
+        max-width: 55ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 620px) {
+        .shell { width: min(100% - 36px, 480px); }
+        .topbar { min-height: 72px; }
+        .topbar-actions { gap: 17px; }
+        .hero {
+          grid-template-columns: 1fr auto;
+          gap: 20px;
+          padding: 64px 0 53px;
+        }
+        .avatar {
+          width: clamp(76px, 20vw, 108px);
+          border-radius: 30px;
+          font-size: clamp(40px, 10vw, 52px);
+        }
+        .hero-copy { font-size: 16px; }
+        .project-grid { gap: 12px; }
+        .project { min-height: 196px; padding: 20px 18px; }
+      }
+
+      @media (max-width: 430px) {
+        .shell { width: calc(100% - 32px); }
+        .topbar-actions { gap: 13px; }
+        .nav-link { font-size: 13px; }
+        .hero { grid-template-columns: 1fr; }
+        .avatar {
+          grid-row: 1;
+          width: 76px;
+          border-radius: 24px;
+          font-size: 40px;
+          transform: rotate(3deg);
+        }
+        h1 { font-size: clamp(2.45rem, 11vw, 3.35rem); }
+        .hero-copy { margin-top: 16px; }
+        .project-grid { grid-template-columns: 1fr; }
+        .project { min-height: auto; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar shell">
+      <a class="identity" href="#" aria-label="Maya Chen home">
+        <span class="identity-mark" aria-hidden="true">m</span>
+        <span>Maya Chen</span>
+      </a>
+      <nav class="topbar-actions" aria-label="Main navigation">
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="mailto:hello@mayachen.dev">Say hello</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/>
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="intro-title">
+        <div>
+          <h1 id="intro-title">I build tools<br><span>that feel human.</span></h1>
+          <p class="hero-copy">Hello, I'm Maya — a product-minded developer who loves turning complex ideas into simple, useful experiences.</p>
+        </div>
+        <div class="avatar" role="img" aria-label="Waving hand emoji">👋</div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <div class="projects-heading">
+          <h2 id="projects-title">Selected projects</h2>
+          <span class="project-count">04 projects</span>
+        </div>
+        <div class="project-grid">
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 5.5h16M4 12h10M4 18.5h7"/><circle cx="18" cy="15.5" r="3.5"/>
+              </svg>
+            </div>
+            <h3>Fieldnotes</h3>
+            <p>A calm, collaborative space for teams to capture research and turn it into shared insight.</p>
+          </article>
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/>
+              </svg>
+            </div>
+            <h3>Daylight</h3>
+            <p>A gentle habit tracker that makes room for real life, not perfect streaks.</p>
+          </article>
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z"/><path d="m4.5 8.3 7.5 4.4 7.5-4.4M12 12.7v7.5"/>
+              </svg>
+            </div>
+            <h3>Parcel</h3>
+            <p>A tiny open-source toolkit for making shipping updates clearer and more personal.</p>
+          </article>
+          <article class="project">
+            <div class="project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5.5h14v13H5z"/><path d="M8 9h8M8 12h5M8 15h7"/>
+              </svg>
+            </div>
+            <h3>Commonplace</h3>
+            <p>A searchable home for the quotes, links, and ideas you don't want to lose.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const root = document.documentElement;
+
+      function updateThemeControl(theme) {
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", `Switch to ${isDark ? "light" : "dark"} mode`);
+        themeToggle.innerHTML = isDark
+          ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.7 8.7 0 1 0 20.2 15.1Z"/></svg>';
+      }
+
+      updateThemeControl(
+        root.dataset.theme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      );
+
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = root.dataset.theme ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        root.dataset.theme = nextTheme;
+        updateThemeControl(nextTheme);
+      });
+    </script>
+  </body>
+</html>
